@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: neavito_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: neavito
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - neavito_pgdata:/var/lib/postgresql/data
+
+volumes:
+  neavito_pgdata:
